@@ -1,0 +1,612 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Krhlj}
+\author{Filip Jesenšek (28231064)}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\section{Matematični opis}
+	Definirajmo naš geometrijski objekt:
+
+	\begin{equation}
+	  \Omega = \{ \boldsymbol{x} \in \mathbb{R}^3 \mid r \in [0, r_0],\ 
+		\varphi \in [0, \varphi_0],\ \theta \in [0, \theta_0],\ 
+		\boldsymbol{x} = (r, \theta, \varphi)\}
+	\end{equation}
+
+	Kjer bomo prevzeli $r_0, \varphi_0, \theta_0 \in \mathbb{R}$.
+	Brez šode za splošnost bomo nastavili $r_0 = 1$
+	Ki je izsek 3 dimenzionalne krogle.
+	Naš problem je definiran z toplotno enačbo na območju $\Omega \subset \mathbb{R}^3$.
+	Z nekimi predpisanimi robnimi pogoji in začetnim pogojem. V našem primeru so to kar Dirichletovi robni pogoji, začetni pogoj bomo pa dodatno spreminalji, tako da ga nebomo še definirali.
+	Sepravi, naš problem se glasi:
+
+	\begin{equation}
+		D \nabla^2 T = \partial_t T
+		\label{eq:the problem}
+	\end{equation}
+
+
+
+\section{Izpeljava toplotne enačbe}
+Prevzamemo lahko Fourierov zakon
+
+\begin{equation}
+	\boldsymbol{j} = -\lambda \nabla T
+	\label{eq:Fourier's law}
+\end{equation}
+
+kjer je $\boldsymbol{j}$ toplotni tok in $\lambda$ toplotna prevodnost
+in kontinuitetno enačbo za energijo.
+
+\begin{equation}
+	\nabla \cdot \boldsymbol{j} + \partial_t q = 0
+	\label{eq:kontinuity equation}
+\end{equation}
+
+kjer je $q$ gostota toplote. Za gostote toplote poznamo naslednjo enačbo iz termodinamike
+
+\begin{equation}
+	q = \rho c T
+	\label{eq:heat density}
+\end{equation}
+
+Če vstavimo to kar poznamo v kontinuitetno enačbo dobimo naslednje:
+
+\begin{equation}
+	- \nabla \cdot (\lambda \nabla T) + \partial_t (\rho c T) = 0
+\end{equation}
+
+Zdaj v splošnem bi lahko imele vse fizikalne lasnosti $\lambda, \rho, c$ prostorko
+in časovno odvisnost, vendar v tem papirju, nas nebodo zanimali taki primeri, tako da
+bomo prevzeli da so $\lambda, \rho, c$ konstane in jih bomo pospravili v eno samo
+difuzijsko konstanto $D$.
+
+\begin{equation}
+	D := \frac{\lambda}{\rho c}
+	\label{eq:difusion constant}
+\end{equation}
+
+Po malo preurejanju, dobimo toplotno enačbo, ki jo že dobro poznamo.
+
+\begin{equation}
+	D \nabla^2 T = \partial_t T
+	\label{eq:heat equation}
+\end{equation}
+
+Na robu imamo predpisani nasledni robni pogoj.
+\begin{equation}
+	T|_{\partial \Omega} = T_0
+\end{equation}
+
+Ti dve enačbi, nam definirata naš problem, seveda za neko dano začetno vrednost.
+Problem bomo sedaj prevedli v malce bolj matematični jezik. Definirali bomo našo
+funkcijo $u$ kot:
+
+\begin{equation}
+	u := T - T_0
+\end{equation}
+
+S tako definicijo si olajšamo robni pogoj, pri tem da ostane PDE nespermenjen.
+Od tu naprej se bomo poslužili naslednjemu zapisu $\Delta = \nabla^2$. Zadnji korak pa je
+da izberemo take enote da bo $D = 1$. Po vsej tej diskusiji dobimo naslednji problem.
+
+\begin{equation}
+		\Delta u = \partial_t u
+\end{equation}
+
+\begin{equation}
+	u|_{\partial \Omega} = 0
+\end{equation}
+
+To je najbolj preprosta toplotna enačba z Dirichletovimi robnimi pogoji.
+
+\section{Reševanje PDE}
+Problem bomo reševali z separacijo. Definiramo funkciji $X(\boldsymbol{x})$ in 
+$T(t)$, tako da razdelimo krajevni in časovni del med sabo. 
+Tukaj ne smemo zamešati temperaturo $T$ in časovni del naše funkcije $u$.
+
+\begin{equation}
+	u(\boldsymbol{x}, t) =: X(\boldsymbol{x})T(t)
+	\label{eq:separation}
+\end{equation}
+
+Vstavimo to v naš PDE in malo preuredimo.
+
+\begin{equation}
+	\frac{\Delta X}{X} = \frac{\partial_t T}{T} =: -k^2
+\end{equation}
+
+Na desni strani PDE smo nastavili neko konstanto, tukaj bi si lahko v principu izbrali
+kar koli, ampak bomo kmalu videli da nam taka izbira pride prav. To smemo saj je leva
+stran odvisna samo od kraja $\boldsymbol{x}$ desna pa samo od časa $t$, kar pomeni da sta
+si med sabo strani konstantni glede na drugo spremenljivko.
+
+Zdaj smo prvotni PDE ločili na dva lažja PDE. Prostorki del je Helmholtzova enačba
+
+\begin{equation}
+	\left(\Delta + k^2 \right) X = 0
+	\label{eq:helmholtz}
+\end{equation}
+
+Zdaj vidimo zakaj smo izbrali za konstanto $-k^2$.
+
+Časovni del pa se poenostavi v NDE
+
+\begin{equation}
+	\frac{\partial_t T}{T} = -k^2
+\end{equation}
+
+Z časovnim delom nebomo izgubljali časa, rešitev je preprosto eksponentna funkcija.
+
+\begin{equation}
+	T(t) = A e^{-k^2 t}
+\end{equation}
+
+Bolj zanimive reči, se godijo pri prostorskem delu.
+
+\subsection{Helmhotlzov PDE}
+Naša naloga je rešit znano Helmhotlzovo enačbo v sferni geometriji, z Dirichletovimi
+robnimi pogoji. Zdaj če bi imeli opravka z polno kroglo
+($\varphi_0 = 2 \pi$ in $\theta_0 = \pi$), bi rešitev lahko kar zapisali, kot vsota
+zmnožka sfernih Beslovih funkcij in sfernih harmonikov in bi bil problem rešen. Vendar temi ni nujno tako, na začetku nismo prevzeli nič o $\varphi_0$ in $\theta_0$ 
+razen to da sta oba elementa realnih števil $\mathbb{R}$. Laplacov operator lahko
+zapišemo na način, ki je bil inspirian iz kvantne mehanike. Izpeljava je v appendix-u A.
+
+\begin{equation}
+	\Delta = \frac{1}{r^2} \partial_r (r^2 \partial_r) - \frac{1}{r^2} L^2
+\end{equation}
+
+Če nočemo sprejeti kvantno mehansko ozadje si lahko zamislimo, da je to samo oznaka za
+skupek kotnih operatorjev, z katerimi se bomo ukvarjali potem. Z tem smo v resnici 
+dosegli nekako "operatorsko separacijo", ločili smo radialni del od kotnega.
+Na tej točki lahko spet koristimo separacijo za reševanje Helmholtza. Definiramo
+$R(r)$ in $Y(\theta, \varphi)$ tako da
+
+\begin{equation}
+	X(r, \theta, \varphi) =: R(r) Y(\theta, \varphi)
+\end{equation}
+
+Sugestivno smo napisali kotno odvisnost $Y(\theta, \varphi)$ z funkcijo, ki ponavadi
+označuje sferične harmonike. Razloga sta dva, opominja nas na kotno odvisnost in bolj
+pomemben, videli bomo da so si te funkcije zelo sorodne, vendar ne nujno enake.
+Če celotno diskusijo zapišemo na papir dobimo:
+
+\begin{equation}
+	\frac{1}{r^2} \partial_r (r^2 R') Y - \frac{1}{r^2} R L^2 Y + k^2 RY = 0
+\end{equation}
+
+Spet vzamemo inspiracijo iz kvantne mehanike in zapišemo $L^2 Y = l(l+1)Y$. Prevzeli smo
+da je $Y$ lastna funkcija operatorja $L^2$ z lastno vrednostjo $l(l+1)$. Zakaj to smemo
+in kako do tega pridemo, bomo razglabljali v naslednjem pogalvju. Za zdaj lahko 
+motiviramo izbiro lastne vrednosti $l(l+1)$. Naj $L^2$ deluje na $Y$ na način ki smo ga
+opisali. Dobimo:
+
+\begin{equation}
+	\frac{1}{r^2} \partial_r (r^2 R') Y - \frac{1}{r^2} R l(l+1) Y + k^2 RY = 0
+\end{equation}
+
+Očitno se lahko znebimo $Y$. Po malo preurejanju, lahko opazimo naslednje.
+
+\begin{equation}
+	r^2 R'' + 2rR' + \left(k^2 r^2 - l(l+l)\right)R = 0
+\end{equation}
+
+Dobili smo sferno Beslovo NDE vendar tukaj nevemo nič o $l$, ponavadi si želimo, da je
+$l \in \mathbb{Z}$ ampak tukaj tega ne moremo prevzeti, 
+delati moramo z $l \in \mathbb{R}$. A to nas nebo prav dosti oviralo pri zapisu rešitve.
+Rešitev te NDE je.
+
+\begin{equation}
+	R_l(r) = A_l j_l(kr) + B_l y_l(kr)
+\end{equation}
+
+Robni pogoj zahteva, $B_l = 0$ in $j_l(kr_0) = 0 \implies k = \xi_i^{(l)}$. 
+Kjer je $\xi_i^{(l)}$ $i$-ta ničla $l$-te sferne Beslove funkcije. 
+Tukaj smo pridobili naš prvi indeks $i \in \mathbb{N}$, 
+z katerim lahko indeksiramo naše lastne funkcije problema.
+Dodaten pogoj na $l$, je da mora biti nujno $l > 0$, kajti če ne, 
+dobimo nefizikalne pole v naši domeni $\Omega$. 
+Radialno rešitev tedaj lahko napišemo kot:
+
+\begin{equation}
+	R_{il}(r) = A_{il} j_l(\xi_i^{(l)} r)
+\end{equation}
+
+Zdaj se lotimo reševanja kotnega dela. Rešujemo nasledni problem lastnih vrednosti.
+
+\begin{equation}
+	L^2 Y = l(l+1) Y
+\end{equation}
+
+Operator $L^2$ zapišemo v koordinatni reprezentaciji, sepravi tiste kotne operatorje, ki
+smo jih prej skrili v $L^2$.
+
+\begin{equation}
+	\frac{1}{\sin{\theta}} \left(\partial_{\theta}(\sin{\theta} \partial_{\theta}) 
+	+ \partial_{\varphi}^2 \right) Y + l(l+1) Y = 0
+\end{equation}
+
+Spet se poslužimo trika separacije, speravi definiramo 
+$\Theta(\theta)$ in $\Phi(\varphi)$ tako da
+
+\begin{equation}
+	Y(\theta, \varphi) =: \Theta(\theta) \Phi(\varphi)
+\end{equation}
+
+Ko speracijo vstavimo v problem lastnih vrednosti in malo premečemo člene dobimo:
+
+\begin{equation}
+	\frac{\Phi''}{\Phi} = - \frac{\sin{\theta} \partial_{\theta}(\sin{\theta} \Theta')}
+	{\Theta} - l(l+1) = -m^2
+\end{equation}
+
+Kot smo že prej omenili, lahko izberemo poljubno konstanto, v tem primeru $-m^2$.
+Najprej poiščimo rešitev za $\Phi$.
+
+\begin{equation}
+	\Phi'' + m^2 \Phi = 0
+\end{equation}
+
+Spet je jasno zakaj smo izbrali tako konstano. Rešitev seveda poznamo.
+
+\begin{equation}
+	\Phi(\varphi) = A \sin{m \varphi} + B \cos{m \varphi}
+\end{equation}
+
+Zaradi Dirichletovega robnega pogoja, vemo naslednje $B = 0$ in 
+
+\begin{equation}
+	m_n = \frac{\pi n}{\varphi_0} , \ n \in \mathbb{Z}
+\end{equation}
+
+Sepravi končna rešitev je:
+
+\begin{equation}
+	\Phi_n(\varphi) = A_n \sin\left({ n \pi \frac{\varphi}{\varphi_0}}\right)
+\end{equation}
+
+Dokopali smo se do našega drugega indexa $n$, ki teče po $\mathbb{Z}$. Zdaj videli bomo,
+ko bomo seštevali po indeksih, da je celotna množica $\mathbb{Z}$ odveč, saj
+\begin{equation}
+	\forall n \in \mathbb{N} : \ -\Phi_n = \Phi_{-n}
+\end{equation}
+Z besedami, negativni indeksi so odveč, saj lahko dobimo isti rezultat samo z naravnimi
+števili in pravilno izbiro koeficientov pred funkcijo. Seveda $n=0$ je brezpredmeten,
+kajti potem $\Phi = 0$.
+
+Zdaj pride na vrsti še zadnja NDE. 
+
+\begin{equation}
+	\sin{\theta} \partial_{\theta} \left(\sin{\theta} \Theta'\right) + 
+	\left(l(l+1) \sin^2{\theta} - m_n^2\right) \Theta = 0
+\end{equation}
+
+Rešimo ga z naslednjo substitucjo $p(x) = \Theta(\theta)$ in $x = \cos{\theta}$.
+Nimam pametnega komentarja za motivacijo take substitucije, ampak deluje 
+("Metoda ostrega očesa"). Ko se malo igramo z algebro dobimo naslednjo prepoznavno NDE.
+
+\begin{equation}
+	(1 - x^2) p'' - 2xp' + \left(l(l+1) - \frac{m_n^2}{1 - x^2}\right) p = 0
+\end{equation}
+
+To je asocierana Legendrova enačba, rešitev so asocierane Legandrove funkcije. Za domeno
+vzamemo podmnožico intervala $\left[-1, 1\right]$ saj $x = \cos{\theta}$. Ko imamo
+asocierane Legandrove funkcije definirane na taki domeni jim rečemo Ferrerove funkcije.
+Tukaj bom Ferrerove funkcije označeval enako kot asocierane Legandrove funkcije, sepravi
+z poševnim tiskom \footnote{V literaturi se jih označuje z pokončnim tiskom}.
+Napišimo rešitev.
+
+\begin{equation}
+	\Theta(\theta) = A_{ln} P_l^{-m_n}(\cos{\theta}) + B_{ln} Q_l^{m_n}(\cos{\theta})
+\end{equation}
+
+Tu izberemo rešitev z negativnim $\mu$, saj je to edina rešitev ki na naši domeni $\Omega$
+nima kakšnega pola.
+Zaradi Dirchletovih robnih pogojev dobimo $B_{ln}= 0$ in 
+
+\begin{equation}
+	P_l^{-m_n}(\cos{\theta_0}) = 0
+\end{equation}
+
+Reševanje tega, je malce težje, kot pri Besslovi enačbi. Tukaj iščemo take $l$, da bi
+bil celoten izraz enak $0$ pri nekem fiksnem $m_n \in \mathbb{R}$. Take $l$ ki zadostujejo takemu pogoju, oštevilčimo z novim indeksom $j \in \mathbb{N}$. 
+To je naš tretji in zadnji indeks, ki bo uporbljen za poimenovanje 
+oziroma štetje naših baznih funkcij. Zdaj lahko zapišemo splošno bazno funkcijo:
+
+\begin{equation}
+	u_{ijn} = j_{l_{jn}}(\xi_i^{(l_{jn})} r) 
+	\sin{\left(m_n \varphi\right)}
+	P_{l_{jn}}^{-m_n}(\cos{\theta})
+\end{equation}
+
+Dano funkcijo lahko rastavimo na bazne elemente.
+Sepravi poljubno rešitev lahko zpišemo kot vteženo vsoto baznih funkcij.
+
+\begin{equation}
+	u = \sum_{ijn} \alpha_{ijn} u_{ijn} 
+	\exp{\left(-\left(\xi_i^{(l_{jn})}\right)^2 t\right)}
+\end{equation}
+
+Recimo da imamo podan začetni, pogoj $u(\boldsymbol{x}, 0) = v(\boldsymbol{x})$.
+Vteži se tedaj izrazijo na naslednji način.
+
+\begin{equation}
+	\alpha_{ijn} = \frac{\langle v, u_{ijn}\rangle}{\lVert u_{ijn} \rVert^2}
+\end{equation}
+
+Kjer sta skalarni produkt in norma definirana kot ponavadi 
+\begin{equation}
+	\langle f, g\rangle := \int_{\Omega} dV fg
+\end{equation}
+
+in 
+
+\begin{equation}
+	\lVert f \rVert^2 := \langle f, f\rangle
+\end{equation}
+
+Normo lahko spravimo do kvadrature in sicer.
+
+\begin{equation}
+	\lVert u_{ijn} \rVert^2 = \frac{\varphi_0}{4} j_{l+1}^2(\xi_{i}^{(l_{jn})})
+	\int_{\cos{\theta_0}}^{1} \left( P_{l}^{-m_n} (s)\right)^2 ds
+\end{equation}
+
+\section{Naš primer}
+Do zdaj smo razvijali teorijo za splošne $\theta_0, \varphi_0 \in \mathbb{R}$.
+Zdaj se osredotočimo na naš specifični primer, kje je $\theta_0 = \frac{\pi}{2}$ in
+$\varphi_0 = \frac{5 \pi}{6}$. Prvi korak je najti take $l \in \mathbb{R}$, da
+
+\begin{equation}
+	P_l^{-m_n}(\cos{\theta_0}) = 0
+\end{equation}
+
+Velja
+
+\begin{equation}
+	\varphi_0 = \frac{5}{6}\pi 
+	\implies 
+	m_n = \frac{6}{5} n ,\ n \in \mathbb{N}
+\end{equation}
+
+in
+
+\begin{equation}
+	\theta_0 = \frac{\pi}{2} \implies P_l^{-m_n}(0) = 0
+\end{equation}
+
+Znana je naslednja enačba Ferrerove funkcije za argument $0$:
+
+\begin{equation}
+	\frac{2^{-m} \sqrt{\pi}}{\Gamma(\frac{l + m + 2}{2}) \Gamma(\frac{1 - l + m}{2})}
+	= 0
+\end{equation}
+
+Kjer je $\Gamma$ poznana gamma funkcija. Rešitve te enačbe so tam kjer ima $\Gamma$ 
+funkcija pole. Imamo dve veji rešitev, in sicer:
+
+\begin{equation}
+	\frac{l_1 + m + 2}{2} = -r_1 \implies l_1 = -2r_1 - \frac{6}{5}n - 2
+\end{equation}
+
+\begin{equation}
+	\frac{1 - l_2 + m}{2} = -r_2 \implies l_2 = 2r_2 + \frac{6}{5}n + 1
+\end{equation}
+
+kjer sta $r_1, r_2 \in \mathbb{N}$. Tukaj se lahko vprašamo ali poterbujemo obe veji
+(to je naravno naslednje vprašanje). Videli smo pri reševanju NDE za $\Phi$ da se lahko
+zgodi da so kakšne rešitve redundantne. Za Ferrerove funkcije velja naslednja zveza,
+ki je očitna če zapišemo Ferrerove funkcije z hipergeometričnimi funkcijami.
+
+\begin{equation}
+	P_l^m \propto P_{-l - 1}^m 
+\end{equation}
+
+Poglejmo kaj se zgodi, če nastavimo $l_2 = -l_1 - 1$ za nek $n \in \mathbb{N}$
+
+\begin{equation}
+	2r_2 + \frac{6}{5}n + 1 = 2r_1 + \frac{6}{5}n + 1 \implies r_1 = r_2
+\end{equation}
+
+Opazimo, da zaradi te "simetrične" lastnosti hipergeometričnih funkcij lahko vzamemo
+samo eno vejo in je dovlj da rešimo problem. 
+Zdaj lahko s pomočjo drugega indeksa $j \in \mathbb{N}$, definiramo naše $l$.
+
+\begin{equation}
+	l_{j, n} = 2j + \frac{6}{5}n + 1
+\end{equation}
+
+Opazimo da je $l > 0$ vedno, sepravi nas nerabi skrbeti za $l < 0$, ki bi delal težave
+pri Besselovih funkcijah.
+
+To je dober napredek, saj zdaj smo eksplicitno zapisali 
+lastne vrednosti operatorja $L^2$ za katerokoli bazno funkcijo. Lahko slutimo da dobimo
+degeneracijo v $l$. Pogoj za degeneracijo je:
+
+\begin{equation}
+	l_1 = l_2 \implies 5(j_1 - j_2) + 3(n_1 - n_2) = 0
+\end{equation}
+
+Degeneracija pride kadar $j_1 - j_2 = 3q$ in $n_1 - n_2 = -5q$ za nek $q \in \mathbb{Z}$.
+Oziroma, $l$ je invarianten na tranzlacijo, ki urejenemu paru $(j, n)$ priredi 
+urejen par $(j+3q, n-5q)$. Zanimivo si je pogledati, kateri $l$ so možni. To bo izpeljano
+v appendix-u D.
+Nasleden korak je najti in oštevilčiti ničle $\xi_i^{(l_{j,n})}$ 
+sferičnih Besslovih funkcij $j_l$. Za iskanje teh ničel, se obrnemo na numerične metode.
+Na žalost, se tukaj ustavi celotna analitična analiza problema. V celoti moramo preiti
+na numerične metode.
+
+\section{Analiza maksimuma}
+Seveda bomo začeli z formulacijo problema, preden se dotakenmo računalnika.
+Definiramo,
+
+\begin{equation}
+	\boldsymbol{x}(t) = \arg (\max_{\boldsymbol{y} \in \Omega} T(\boldsymbol{y}, t)) = 
+	\arg (\max_{\boldsymbol{y} \in \Omega} u(\boldsymbol{y}, t))
+\end{equation}
+
+To je seveda definicija točke za katero velja, da ima v tisti točki funkcija $T$
+maksimum. Oziroma:
+
+\begin{equation}
+	\forall \boldsymbol{y} \in \Omega \wedge \forall t \in \mathbb{R}^{+} : 
+	T(\boldsymbol{x}, t) \geq T(\boldsymbol{y}, t)
+\end{equation}
+
+Naloga je da poiščemo to točko $\boldsymbol{x}$ za vse $t \in \mathbb{R}^+$.
+Naš pogoj se glasi:
+
+\begin{equation}
+	\nabla u = 0
+\end{equation}
+
+Funkcijo $u$ lahko razvijemo po baznih funkcijah in ker je $\nabla$ linearni operator,
+deluje je la bazne funkcije. Od tuakj dalje se bom izogibal pisavi $l_{jn}$ in bom pisal
+le $l$.
+
+\begin{equation}
+	\sum_{ijn} \alpha_{ijn}  
+	\exp{\left(-{\xi_i^{(l)}}^2 t\right)} 
+	\nabla u_{ijn} = 0
+\end{equation}
+
+Kaj sledi naprej je veliko pisanja, naprej se lahko zavedamo, da lahko problem razdelimo
+po komponentah. Dobimo 3 enačbe, ki jim moramo vstreč (eno za vsako komponento).
+Nato lahko posebaj pogledamo kako deluje odvod po vseh treh komponentah posebaj.
+Vsak odvod bo deloval le na svoj del celotne funkcije, to je očitno, saj smo rešitev
+dobili s separacijo.
+
+\begin{equation}
+	\partial_{r} u_{ijn} = 
+	\left(\xi_i^{(l)} \frac{j_{l-1}(\xi_i^{(l)} r)}{j_{l}(\xi_i^{(l)} r)}
+	- \frac{l+1}{r}\right) u_{ijn}
+\end{equation}
+
+\begin{equation}
+	\partial_{\varphi} u_{ijn} = m \cot(m \varphi) u_{ijn}
+\end{equation}
+
+\begin{equation}
+	\partial_{\theta} u_{ijn} = \left(l \cot \theta - \frac{l+m}{\sin{\theta}} 
+	\frac{P_{l-1}^{m}(\cos{\theta})}{P_{l}^{m}(\cos{\theta})} \right) u_{ijn}
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+Če bi moral opisat postopek, ki smo ga obrali, bi ga na naslednji način. Rekurzivno
+uporabljaj metodo separacije na vse možne načine, dokler ne prideš do nečesa kar znaš
+rešiti.
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\appendix
+\section{Izpeljava operatorja $L^2$}
+\section{Zapis $j_l$ in $y_l$ z $l \in \mathbb{R}$}
+\section{Strum-Luivilova teorija}
+\section{Kateri so možni $l$}
+Problem se prevede na Frobiniusov problem kovancev. Zanima nas, katere vse možne $l$ 
+lahko dobimo, če imamo $j, n \in \mathbb{N}$ in relacijo (preskočil sem uporabo indeksov
+zaradi preglednosti)
+
+\begin{equation}
+	l = 2j + \frac{6}{5}n + 1
+\end{equation}
+
+Enačbo bomo najprej malo preoblikovali:
+
+\begin{equation}
+	l = \frac{2(5j + 3n) + 5}{5}
+\end{equation}
+
+Preden nadaljujemo moramo popraviti domeno $j$ in $n$ in sicer pišimo $x = j - 1$ in
+$y = n - 1$, sepravi $x, y \in \mathbb{N} \cup \{0\}$.
+
+\begin{equation}
+	l = \frac{2(5x + 3y) + 21}{5}
+\end{equation}
+
+Problem se poenostavi v, katere vse naravne številke lahko dobimo z $5x + 3y$.
+To je najbolj osnovni primer Frobiniusovega problema kovancev. Na tej točki se moramo
+malce spustiti v teorijo številskih polgrup (ang. numerical semigroups). Uporabil bom
+dobro znane rezultate, ki so dokazani v knjigi (NAPISI KNJIGO).
+
+Sepravi, naša množica generatorjev je $\{3, 5\}$. Ker $\gcd(3, 5) = 1$ vemo da je
+$S$ numerična polgrupa.
+
+\begin{equation}
+	S = \langle 3, 5\rangle
+\end{equation}
+
+Med drugim to pomeni, da le končno mnogo števil manjka v naši množici
+rešitev. Frobiniusovo število za množico dveh generatorjev je znano.
+
+\begin{equation}
+	F(S) = ab - a - b = 7
+\end{equation}
+
+Znano je tudi, koliko je rod $g(S)$ naše številske polgrupe.
+
+\begin{equation}
+	g(S) = \frac{F(S) + 1}{2} = 4
+\end{equation}
+
+Sepravi
+
+\begin{equation}
+	G(S) = \{1, 2, 4, 7\}
+\end{equation}
+
+in
+
+\begin{equation}
+	S = \{0, 3, 5, 6, 8, \rightarrow\}
+\end{equation}
+
+Kjer $\rightarrow$ onznačuje, da od tam naprej so vse številke vključene v množico.
+Zdaj lahko zapišemo kaj je množica možnih $l$, ki jo bomo označili z $L$.
+Mogoče najbolj nazoren način predstavitve $L$ je naslednji.
+
+\begin{equation}
+	L = \frac{2S + 21}{5} = \left\{\frac{m}{5} \mid
+	m \, \text{lih} \, \wedge m \geq 21\right\} \setminus 
+	\left\{\frac{23}{5}, \frac{25}{5}, \frac{29}{5}, \frac{35}{5}\right\}
+\end{equation}
+
+
+
+
+
+
+\end{document}
