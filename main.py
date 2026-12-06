@@ -20,20 +20,21 @@ def bessel_first(ni, z):
     return sqrt(pi/(2*z))*jv(ni+1/2, z)
 
 
-x = linspace(0.0, 10, 10000)
+def main():
+    x = linspace(0.0, 10, 10000)
 
-l_list = []
-for n in range(1, 100):
-    m = 6/5*n
-    for j in range(1, 100):
-        l_list.append(2*j + 6/5*n + 1)
+    l_list = []
+    for n in range(1, 100):
+        m = 6/5*n
+        for j in range(1, 100):
+            l_list.append(2*j + 6/5*n + 1)
 
-l_list = set(l_list)
+    l_list = set(l_list)
 
-for l in l_list:
-    plt.plot(x, bessel_first(l, x))
+    for l in l_list:
+        plt.plot(x, bessel_first(l, x))
 
-plt.show()
+    plt.show()
 
 
 #for n in range(1, 5):
@@ -44,5 +45,10 @@ plt.show()
 #
 #plt.show()
 #
+
+
+if __name__ == "main":
+    main()
+
 
 
