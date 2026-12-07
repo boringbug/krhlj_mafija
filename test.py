@@ -1,25 +1,36 @@
-table = open("bessle_roots_table.txt")
+with open("bessle_roots_table.txt") as table:
+    bessel_roots = {}
 
-bessel_roots = {}
+    for line in table:
+        l_str = ""
+        roots_list_str = ""
+        root_str = ""
+        list_read = False
 
-for line in table:
-    l = ""
-    roots_list = ""
-    list_read = False
+        for character in line:
+            if character == ':':
+                list_read = True
+                continue
 
-    for character in line:
-        if character == ':':
-            list_read = True
-            continue
+            if list_read == False:
+                l_str += character
 
-        if list_read == False:
-            l += character
+            else:
+                roots_list_str += character
 
-        else:
-            roots_list += character
+        roots_list = []
+        for character in roots_list_str:
+            if character == "[":
+                continue
+
+            if character == "," or character == "]":
+                roots_list.append(float(root_str))
+                root_str = ""
+                continue
+
+            root_str += character
+
+        print(roots_list)
 
 
-    print(l)
-    print(roots_list)
-    bessel_roots[float(l)] = []
-
+print(bessel_roots)
