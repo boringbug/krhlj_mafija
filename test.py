@@ -22,7 +22,15 @@ def extract_bessel_roots(file) -> dict:
     return bessel_roots
 
 
-with open("bessle_roots_table.txt") as table:
-    bessel_roots = extract_bessel_roots(table)
+def get_bessel_roots(file_path: str) -> dict:
+    with open(file_path) as table:
+        return extract_bessel_roots(table)
 
-print(bessel_roots)
+
+def main():
+    bessel_roots = get_bessel_roots("bessle_roots_table.txt")
+    print(bessel_roots)
+
+
+if __name__ == "__main__":
+    main()
