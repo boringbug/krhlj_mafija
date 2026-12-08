@@ -4,41 +4,18 @@
 # Mby i can mesure the time to get a feel for how fast this version is
 
 def parse_line(line):
-    l_str = ""
-    root_str = ""
-    list_read = False
+    l_str, _, rest = line.partition(':')
+    rest = rest.strip().strip('[]')
 
-    roots_list = []
-
-    for character in line:
-
-        if character == ':':
-            list_read = True
-            continue
-
-        match list_read:
-            case False:
-                l_str += character
-
-            case True:
-                if character == "[":
-                    continue
-
-                if character == "," or character == "]":
-                    roots_list.append(float(root_str))
-                    root_str = ""
-                    continue
-
-                root_str += character
+    roots_list = [float(x) for x in rest.split(',')]
 
     return float(l_str), roots_list
-
 
 
 def extract_bessel_roots(file) -> dict:
     bessel_roots = {}
 
-    for line in table:
+    for line in file:
         l, roots_list = parse_line(line)
         
         bessel_roots[l] = roots_list
