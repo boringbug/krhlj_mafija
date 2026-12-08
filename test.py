@@ -1,6 +1,3 @@
-# I need to make the float function not cut the numbers. So using float64 mby
-# or something like mpmath
-
 # Mby i can mesure the time to get a feel for how fast this version is
 
 from mpmath import mpf, mp
