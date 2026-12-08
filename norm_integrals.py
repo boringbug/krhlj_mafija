@@ -17,11 +17,11 @@ def ferrers_norm(l, m):
     return quad(F_squered, [0, 1])/gamma(1+m)**2
 
 
-ferrers_norm_table = [[]]
+ferrers_norm_table = []
 
-for n in range(1, 5):
+for n in range(5):
     ferrers_norm_table.append([])
-    for j in range(1, 5):
+    for j in range(5):
         m = 6/5*n
         l = 2*j + m + 1
 
