@@ -29,3 +29,5 @@ for n in range(1, 5):
 
 print(ferrers_norm_table)
 
+print(ferrers_norm_table[2][0])
+
