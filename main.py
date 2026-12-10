@@ -1,6 +1,7 @@
 from scipy.special import gamma, jv
-from numpy import pow, linspace, pi, sqrt, ceil
+from numpy import pow, linspace, pi, sqrt
 import matplotlib.pyplot as plt
+
 
 def F(a, b, c, z, num_of_terms=1e4):
     total = 1.0          # k = 0 term
@@ -10,11 +11,14 @@ def F(a, b, c, z, num_of_terms=1e4):
         total += term
     return total
 
+
 def FF(a, b, c, z, num_of_terms=1e4):
     return F(a, b, c, z, num_of_terms=num_of_terms)/gamma(c)
 
+
 def ferrer_first(mu, ni, x):
     return pow((1 + x)/(1 - x), mu/2) * FF(ni + 1, -ni, 1 - mu, (1 - x)/2)
+
 
 def bessel_first(ni, z):
     return sqrt(pi/(2*z))*jv(ni+1/2, z)
@@ -27,7 +31,7 @@ def main():
     for n in range(1, 100):
         m = 6/5*n
         for j in range(1, 100):
-            l_list.append(2*j + 6/5*n + 1)
+            l_list.append(2*j + m + 1)
 
     l_list = set(l_list)
 
