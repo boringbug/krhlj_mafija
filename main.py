@@ -32,6 +32,7 @@ def main():
     l_list = set(l_list)
 
     for l in l_list:
+        print(f"Ploted {l}")
         plt.plot(x, bessel_first(l, x))
 
     plt.show()
@@ -47,8 +48,5 @@ def main():
 #
 
 
-if __name__ == "main":
+if __name__ == "__main__":
     main()
-
-
-
