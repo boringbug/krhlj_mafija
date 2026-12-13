@@ -1,9 +1,8 @@
-# Mby i can mesure the time to get a feel for how fast this version is
-
 from mpmath import mpf, mp
 
 mp.pretty = True
 mp.dps = 50
+
 
 def parse_line(line):
     l_str, _, rest = line.partition(':')
@@ -14,19 +13,13 @@ def parse_line(line):
     return mpf(l_str), roots_list
 
 
-def extract_bessel_roots(file) -> dict:
-    bessel_roots = {}
-
-    for line in file:
-        l, roots_list = parse_line(line)
-        
-        bessel_roots[l] = roots_list
-    return bessel_roots
-
-
 def get_bessel_roots(file_path: str) -> dict:
-    with open(file_path) as table:
-        return extract_bessel_roots(table)
+    bessel_roots = {}
+    with open(file_path, mode='r') as table:
+        for line in table:
+            l, roots_list = parse_line(line)
+            bessel_roots[l] = roots_list
+    return bessel_roots
 
 
 def main():
